@@ -2,6 +2,7 @@
 
 import { useAuth } from '@/hooks/useAuth';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import {
@@ -43,10 +44,7 @@ export default function Navbar() {
         <div className="flex justify-between h-16">
           <div className="flex items-center gap-3">
             <Link href={user.role === 'admin' ? '/dashboard' : '/my-leads'} className="flex items-center gap-2">
-              <div className="h-8 w-8 bg-[#DFE104] flex items-center justify-center">
-                <Home className="h-4 w-4 text-black" />
-              </div>
-              <span className="font-bold text-xl uppercase tracking-tighter">CRM</span>
+              <Image src="/TitanLogo.png" alt="Titan Logo" width={120} height={48} className="h-12 w-auto object-contain" />
             </Link>
           </div>
           <div className="hidden md:flex items-center gap-1">

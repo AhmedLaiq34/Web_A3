@@ -90,7 +90,7 @@ function AnalyticsContent() {
               <div className="p-3 bg-[#DFE104]">
                 <Users className="h-6 w-6 text-black" />
               </div>
-              <span className="text-4xl md:text-6xl font-bold text-[#27272A] group-hover:text-black transition-colors duration-300">{totalLeads}</span>
+              <span className="text-4xl md:text-6xl font-bold text-[#FAFAFA] group-hover:text-black transition-colors duration-300">{totalLeads}</span>
             </div>
             <p className="text-sm font-bold uppercase tracking-widest mt-4 text-[#A1A1AA] group-hover:text-black transition-colors duration-300">Total Leads</p>
           </div>
@@ -99,7 +99,7 @@ function AnalyticsContent() {
               <div className="p-3 bg-red-600">
                 <AlertCircle className="h-6 w-6 text-white" />
               </div>
-              <span className="text-4xl md:text-6xl font-bold text-[#27272A] group-hover:text-black transition-colors duration-300">{stats?.overdueFollowUps || 0}</span>
+              <span className="text-4xl md:text-6xl font-bold text-[#FAFAFA] group-hover:text-black transition-colors duration-300">{stats?.overdueFollowUps || 0}</span>
             </div>
             <p className="text-sm font-bold uppercase tracking-widest mt-4 text-[#A1A1AA] group-hover:text-black transition-colors duration-300">Overdue Follow-ups</p>
           </div>
@@ -108,7 +108,7 @@ function AnalyticsContent() {
               <div className="p-3 bg-orange-500">
                 <TrendingUp className="h-6 w-6 text-white" />
               </div>
-              <span className="text-4xl md:text-6xl font-bold text-[#27272A] group-hover:text-black transition-colors duration-300">{stats?.staleLeads || 0}</span>
+              <span className="text-4xl md:text-6xl font-bold text-[#FAFAFA] group-hover:text-black transition-colors duration-300">{stats?.staleLeads || 0}</span>
             </div>
             <p className="text-sm font-bold uppercase tracking-widest mt-4 text-[#A1A1AA] group-hover:text-black transition-colors duration-300">Stale Leads</p>
           </div>

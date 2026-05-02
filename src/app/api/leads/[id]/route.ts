@@ -96,7 +96,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
       const agent = updates.assignedTo ? await User.findById(updates.assignedTo) : null;
       if (agent) {
         try {
-          await sendAssignmentEmail(agent.email, agent.name, existingLead.name, existingLead.email, existingLead.phone, existingLead.propertyInterest);
+          await sendAssignmentEmail(agent.email, agent.name, existingLead.name, existingLead.email, existingLead.phone, existingLead.propertyInterest, existingLead.notes);
         } catch (emailErr) {
           console.error('Assignment email error:', emailErr);
         }

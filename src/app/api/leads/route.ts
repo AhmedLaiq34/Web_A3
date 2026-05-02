@@ -133,7 +133,7 @@ export async function POST(req: NextRequest) {
       if (assignedTo) {
         const agent = await User.findById(assignedTo);
         if (agent) {
-          await sendAssignmentEmail(agent.email, agent.name, name, email, phone, propertyInterest);
+          await sendAssignmentEmail(agent.email, agent.name, name, email, phone, propertyInterest, leadData.notes);
         }
       }
     } catch (emailErr) {

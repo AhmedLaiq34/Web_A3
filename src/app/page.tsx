@@ -1,41 +1,49 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { Home, ArrowRight } from 'lucide-react';
 import dynamic from 'next/dynamic';
 
 const Marquee = dynamic(() => import('react-fast-marquee'), { ssr: false });
+const HeroScene = dynamic(() => import('@/components/HeroScene'), { ssr: false });
 
 export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col">
-      <section className="relative overflow-hidden min-h-screen flex items-center">
+      <section className="relative overflow-hidden min-h-[90vh] flex items-center pt-16">
         <div className="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none">
           <span className="text-[12rem] md:text-[20rem] font-bold text-[#27272A] select-none">CRM</span>
         </div>
-        <div className="max-w-[95vw] mx-auto px-4 sm:px-8 relative z-10">
-          <div className="text-center">
-            <h1 className="text-[clamp(3rem,12vw,14rem)] font-bold uppercase leading-[0.8] tracking-tighter mb-8">
-              Property<br />
-              <span className="text-[#DFE104]">Dealer</span><br />
-              CRM
-            </h1>
-            <p className="text-lg md:text-xl lg:text-2xl text-[#A1A1AA] max-w-2xl mx-auto mb-12 tracking-tight">
-              The ultimate platform for property dealers to manage leads, track activities, and close deals with confidence.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/login"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#DFE104] text-black font-bold uppercase tracking-tighter hover:scale-105 active:scale-95 transition-all duration-300"
-              >
-                Sign In <ArrowRight className="h-5 w-5" />
-              </Link>
-              <Link
-                href="/register"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-[#3F3F46] text-[#FAFAFA] font-bold uppercase tracking-tighter hover:bg-[#FAFAFA] hover:text-black transition-all duration-300"
-              >
-                Create Account
-              </Link>
+        <div className="max-w-[95vw] mx-auto px-4 sm:px-8 relative z-10 w-full">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
+            <div className="text-left lg:w-1/2 z-20">
+              <div className="mb-6">
+                <Image src="/TitanLogo.png" alt="Titan Logo" width={300} height={100} className="h-20 md:h-28 w-auto object-contain" />
+              </div>
+              <h1 className="text-[clamp(3rem,8vw,10rem)] font-bold uppercase leading-[0.85] tracking-tighter mb-8">
+                Property<br />
+                <span className="text-[#DFE104]">Dealer</span><br />
+                CRM
+              </h1>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link
+                  href="/login"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#DFE104] text-black font-bold uppercase tracking-tighter hover:scale-105 active:scale-95 transition-all duration-300"
+                >
+                  Sign In <ArrowRight className="h-5 w-5" />
+                </Link>
+                <Link
+                  href="/register"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-[#3F3F46] text-[#FAFAFA] font-bold uppercase tracking-tighter hover:bg-[#FAFAFA] hover:text-black transition-all duration-300"
+                >
+                  Create Account
+                </Link>
+              </div>
+            </div>
+            
+            <div className="w-full lg:w-1/2 h-[50vh] lg:h-[80vh] relative z-10 cursor-grab active:cursor-grabbing">
+              <HeroScene />
             </div>
           </div>
         </div>
@@ -62,7 +70,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#3F3F46]">
             {[
               { title: 'Lead Tracking', desc: 'Store and manage all your leads in one centralized platform with full CRUD operations.' },
-              { title: 'Auto Scoring', desc: 'Automatic priority assignment based on budget: High (&gt;20M), Medium (10M-20M), Low (&lt;10M).' },
+              { title: 'Auto Scoring', desc: 'Automatic priority assignment based on budget: High (>20M), Medium (10M-20M), Low (<10M).' },
               { title: 'Real-Time', desc: 'Live updates via Socket.io - instant notifications for new leads, assignments, and status changes.' },
               { title: 'WhatsApp', desc: 'One-click chat integration - connect with leads instantly on WhatsApp.' },
               { title: 'Analytics', desc: 'Dashboard with lead distribution, agent performance, and conversion metrics.' },

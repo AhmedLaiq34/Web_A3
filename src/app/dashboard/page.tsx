@@ -118,7 +118,7 @@ function DashboardContent() {
                   <div className={`${card.color} p-3`}>
                     <Icon className="h-6 w-6 text-black" />
                   </div>
-                  <span className="text-4xl md:text-6xl font-bold text-[#27272A] group-hover:text-black transition-colors duration-300">
+                  <span className="text-4xl md:text-6xl font-bold text-[#FAFAFA] group-hover:text-black transition-colors duration-300">
                     {card.value}
                   </span>
                 </div>
@@ -133,30 +133,30 @@ function DashboardContent() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-px bg-[#3F3F46]">
           <div className="bg-[#09090B] group hover:bg-[#DFE104] transition-all duration-300">
             <div className="px-6 py-4 border-b-2 border-[#3F3F46] flex items-center justify-between group-hover:border-black transition-colors duration-300">
-              <h2 className="text-xl font-bold uppercase tracking-tighter">Recent Leads</h2>
-              <Link href="/leads" className="text-sm font-bold uppercase tracking-tight text-[#DFE104] group-hover:text-black flex items-center gap-1">
+              <h2 className="text-xl font-bold uppercase tracking-tighter group-hover:text-black transition-colors duration-300">Recent Leads</h2>
+              <Link href="/leads" className="text-sm font-bold uppercase tracking-tight text-[#DFE104] group-hover:text-black flex items-center gap-1 transition-colors duration-300">
                 View All <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
             <div className="divide-y divide-[#3F3F46] group-hover:divide-black transition-colors duration-300">
               {recentLeads.length === 0 ? (
-                <p className="px-6 py-4 text-[#A1A1AA]">No leads yet</p>
+                <p className="px-6 py-4 text-[#A1A1AA] group-hover:text-black/70 transition-colors duration-300">No leads yet</p>
               ) : (
                 recentLeads.map((lead) => (
                   <div key={lead._id} className="px-6 py-4">
                     <div className="flex justify-between items-start">
                       <div>
-                        <p className="text-lg font-bold uppercase tracking-tight">{lead.name}</p>
-                        <p className="text-[#A1A1AA]">{lead.propertyInterest}</p>
+                        <p className="text-lg font-bold uppercase tracking-tight group-hover:text-black transition-colors duration-300">{lead.name}</p>
+                        <p className="text-[#A1A1AA] group-hover:text-black/70 transition-colors duration-300">{lead.propertyInterest}</p>
                       </div>
                       <span
                         className={`px-2 py-1 text-xs font-bold uppercase tracking-widest ${
                           lead.score === 'High'
-                            ? 'bg-red-900 text-red-400'
+                            ? 'bg-red-900 text-red-400 group-hover:bg-red-200 group-hover:text-red-900'
                             : lead.score === 'Medium'
-                            ? 'bg-yellow-900 text-yellow-400'
-                            : 'bg-green-900 text-green-400'
-                        }`}
+                            ? 'bg-yellow-900 text-yellow-400 group-hover:bg-yellow-200 group-hover:text-yellow-900'
+                            : 'bg-green-900 text-green-400 group-hover:bg-green-200 group-hover:text-green-900'
+                        } transition-colors duration-300`}
                       >
                         {lead.score}
                       </span>
@@ -169,16 +169,16 @@ function DashboardContent() {
 
           <div className="bg-[#09090B] group hover:bg-[#DFE104] transition-all duration-300">
             <div className="px-6 py-4 border-b-2 border-[#3F3F46] group-hover:border-black transition-colors duration-300">
-              <h2 className="text-xl font-bold uppercase tracking-tighter">Recent Activity</h2>
+              <h2 className="text-xl font-bold uppercase tracking-tighter group-hover:text-black transition-colors duration-300">Recent Activity</h2>
             </div>
             <div className="divide-y divide-[#3F3F46] group-hover:divide-black transition-colors duration-300">
               {stats?.recentActivities?.length === 0 ? (
-                <p className="px-6 py-4 text-[#A1A1AA]">No activities yet</p>
+                <p className="px-6 py-4 text-[#A1A1AA] group-hover:text-black/70 transition-colors duration-300">No activities yet</p>
               ) : (
                 stats?.recentActivities?.slice(0, 5).map((activity: any) => (
                   <div key={activity._id} className="px-6 py-4">
-                    <p className="font-bold uppercase tracking-tight text-sm">{activity.description}</p>
-                    <p className="text-xs text-[#A1A1AA] mt-1 uppercase tracking-widest">
+                    <p className="font-bold uppercase tracking-tight text-sm group-hover:text-black transition-colors duration-300">{activity.description}</p>
+                    <p className="text-xs text-[#A1A1AA] mt-1 uppercase tracking-widest group-hover:text-black/70 transition-colors duration-300">
                       {activity.user?.name || 'System'} • {new Date(activity.createdAt).toLocaleString()}
                     </p>
                   </div>

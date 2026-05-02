@@ -51,7 +51,7 @@ export async function sendNewLeadEmail(to: string, leadName: string, leadEmail: 
   });
 }
 
-export async function sendAssignmentEmail(to: string, agentName: string, leadName: string, leadEmail: string, leadPhone: string, propertyInterest: string) {
+export async function sendAssignmentEmail(to: string, agentName: string, leadName: string, leadEmail: string, leadPhone: string, propertyInterest: string, notes?: string) {
   const from = `"${process.env.FROM_NAME || 'Property CRM'}" <${process.env.FROM_EMAIL || 'noreply@propertycrm.com'}>`;
 
   const html = `
@@ -77,7 +77,7 @@ export async function sendAssignmentEmail(to: string, agentName: string, leadNam
           <td style="padding: 12px; border: 1px solid #e5e7eb;">${propertyInterest}</td>
         </tr>
       </table>
-      <p style="margin-top: 24px;">Please contact this lead as soon as possible.</p>
+      ${notes ? `<div style="margin-top: 24px; padding: 12px; background-color: #fef3c7; border-left: 4px solid #f59e0b; color: #92400e;"><p style="margin: 0; font-weight: bold;">Notes:</p><p style="margin: 8px 0 0 0;">${notes}</p></div>` : ''}
       <p style="margin-top: 16px; color: #6b7280; font-size: 14px;">You can view and manage this lead in your CRM dashboard.</p>
     </div>
   `;
